@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I do SEO with Claude: GitHub, DataForSEO and Search Console — Faheem M</title>
+<meta name="description" content="A step-by-step guide to running SEO with Claude Code: give it access to your GitHub repo, connect DataForSEO for keyword and competitor research, connect Google Search Console through a Google Cloud service account, then audit, fix and ship every day.">
+<link rel="canonical" href="https://faheem-m.com/seo-with-claude/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I do SEO with Claude: GitHub, DataForSEO and Search Console">
+<meta property="og:description" content="Connect Claude to your repo, DataForSEO and Search Console, then run research, audits and fixes as one daily loop.">
+<meta property="og:url" content="https://faheem-m.com/seo-with-claude/">
+<meta property="og:image" content="https://faheem-m.com/seo-with-claude/img/05-dataforseo-mcp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How I do SEO with Claude: GitHub, DataForSEO and Search Console",
+  "description": "A step-by-step guide to running SEO with Claude Code using GitHub, DataForSEO and Google Search Console.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": { "@type": "Person", "name": "Faheem M", "url": "https://faheem-m.com/" },
+  "mainEntityOfPage": "https://faheem-m.com/seo-with-claude/",
+  "image": "https://faheem-m.com/seo-with-claude/img/05-dataforseo-mcp.jpg"
+}
+</script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111111;
+    --muted: #6b6b6b;
+    --line: #ececec;
+    --link: #111111;
+    --code-bg: #f6f6f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111111;
+      --text: #ededed;
+      --muted: #8f8f8f;
+      --line: #262626;
+      --link: #ededed;
+      --code-bg: #1b1b1b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 72px 24px 64px; }
+  .back { font-size: 14px; color: var(--muted); }
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color .15s;
+  }
+  a:hover { text-decoration-color: currentColor; }
+  header { margin: 40px 0 40px; }
+  h1 { font-size: 30px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .lede { font-size: 18px; margin-top: 20px; }
+  h2 {
+    font-size: 21px; font-weight: 600; letter-spacing: -0.01em;
+    margin: 56px 0 14px; padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  h3 { font-size: 16px; font-weight: 600; margin: 30px 0 8px; }
+  p, ul, ol, pre, figure, table, .note { margin-bottom: 16px; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--muted); }
+  strong { font-weight: 600; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; line-height: 1.55;
+  }
+  pre code { background: none; padding: 0; font-size: 13.5px; }
+  pre.prompt { border-left: 3px solid var(--text); }
+  figure { margin: 24px 0 28px; }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--line); border-radius: 8px;
+  }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  td:first-child { white-space: nowrap; padding-right: 16px; }
+  .note {
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 15px;
+  }
+  .note strong:first-child { display: block; margin-bottom: 4px; }
+  nav.toc ol { padding-left: 20px; }
+  nav.toc li { margin-bottom: 2px; }
+  .loop {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 26px;
+  }
+  .loop div {
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px;
+  }
+  .loop b { display: block; font-weight: 600; }
+  .loop span { color: var(--muted); }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) {
+    .wrap { padding: 44px 20px 48px; }
+    h1 { font-size: 25px; }
+    .loop { grid-template-columns: 1fr 1fr; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/">← Faheem M</a>
+
+  <article>
+    <header>
+      <h1>How I do SEO with Claude: GitHub, DataForSEO and Search Console</h1>
+      <p class="meta">Faheem M · 17 December 2026 · About 15 minutes to read, about an hour to set up</p>
+      <p class="lede">Claude can run most of a site’s day-to-day SEO if you give it three things: your website’s code, real keyword data and your own Google search data. This guide shows how I connect all three and the daily routine I run on top of them.</p>
+    </header>
+
+    <h2 id="results">Results first</h2>
+    <p>Before the setup, here’s what it does. These are Search Console charts from two sites, with a marker on the day I started running SEO with Claude. Both cover mid-September to early December 2026.</p>
+
+    <figure>
+      <img src="img/result-site-a.jpg" fetchpriority="high" alt="Search Console chart for site A: 1.46k clicks and 32.3k impressions. Daily clicks climb from about 20 to 60–70 after the Claude Entry marker in mid-November 2026." width="1600" height="643">
+      <figcaption><strong>Site A.</strong> Daily clicks went from about 20 to 60–70 within three weeks of starting, and impressions grew at the same pace. Over the period: 1.46k clicks, 32.3k impressions, 4.5% CTR, average position 9.1.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="img/result-site-b.jpg" alt="Search Console chart for site B: 223 clicks and 45.5k impressions. Daily impressions jump from a few hundred to 1.7k–2.7k after the Claude Entry marker in November 2026." width="1600" height="643" loading="lazy">
+      <figcaption><strong>Site B.</strong> Close to zero clicks a day before, then 8–16 a day, with impressions up from a few hundred a day to 1.7k–2.7k. Most of the 45.5k impressions came after Claude started on it.</figcaption>
+    </figure>
+
+    <p>These are two I can share publicly. I run the same setup on several other projects, and the pattern is similar on those too.</p>
+
+    <h2 id="how-it-works">How it works</h2>
+    <p>I first set this up for one of my own projects, and before that I used programmatic SEO to take a Shopify product to 1M impressions in three months. The setup below is what I’d use again on any site. Claude reads the repo, pulls keyword and competitor data from DataForSEO, checks what Google actually shows for the site in Search Console, finds the technical problems, fixes them in the code and pushes the changes to GitHub. You review every change before it ships.</p>
+
+    <div class="loop" aria-label="The daily loop">
+      <div><b>1. Research</b><span>Keywords and competitors from DataForSEO</span></div>
+      <div><b>2. Measure</b><span>Clicks, rankings and indexing from Search Console</span></div>
+      <div><b>3. Audit</b><span>Technical and on-page issues in the repo</span></div>
+      <div><b>4. Ship</b><span>Fixes committed and pushed to GitHub</span></div>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <h3>Contents</h3>
+      <ol>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#what-you-need">What you need</a></li>
+        <li><a href="#github">Step 1: Give Claude access to your GitHub repo</a></li>
+        <li><a href="#dataforseo">Step 2: Connect DataForSEO</a></li>
+        <li><a href="#search-console">Step 3: Connect Search Console through Google Cloud</a></li>
+        <li><a href="#skills">Step 4: Add SEO skills (optional)</a></li>
+        <li><a href="#verify">Step 5: Check that everything is connected</a></li>
+        <li><a href="#daily">The daily routine, with prompts</a></li>
+        <li><a href="#weekly">What to run each week</a></li>
+        <li><a href="#guardrails">Guardrails</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what-you-need">What you need</h2>
+    <table>
+      <thead><tr><th>Piece</th><th>What it’s for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Claude Code</strong></td><td>The agent. It runs in the terminal, the desktop app or an IDE, and can read and edit files, run commands and call connected tools.</td></tr>
+        <tr><td><strong>GitHub repo</strong></td><td>Your website’s source code. Claude needs to clone it and push to it. If your host (Cloudflare Pages, Vercel, Netlify) deploys from GitHub, a push is a deploy.</td></tr>
+        <tr><td><strong>DataForSEO</strong></td><td>Search volume, keyword difficulty, live Google results, competitor domains and backlinks. It’s pay-as-you-go, billed per API call.</td></tr>
+        <tr><td><strong>Google Cloud + Search Console</strong></td><td>Your own data: which queries you show up for, clicks, impressions, average position and whether pages are indexed. Access goes through a Google Cloud service account.</td></tr>
+      </tbody>
+    </table>
+    <p>Claude connects to DataForSEO and Search Console through <strong>MCP</strong> (Model Context Protocol), the standard way to plug external tools into Claude. Once a server is added, its tools show up in Claude’s tool list and you can ask for things in plain language.</p>
+
+    <figure>
+      <img src="img/03-claude-code-mcp.jpg" alt="Claude Code documentation page titled 'Connect Claude Code to tools via MCP'" width="1060" height="900" loading="lazy">
+      <figcaption>Claude Code’s MCP reference. Each tool in this guide is added with one <code>claude mcp add</code> command.</figcaption>
+    </figure>
+
+    <h2 id="github">Step 1: Give Claude access to your GitHub repo</h2>
+    <p>Claude works on a local copy of your site. The simplest way to give it clone and push access is the GitHub CLI, <code>gh</code>. Claude then uses your own GitHub login. You don’t paste any token into the chat.</p>
+
+    <figure>
+      <img src="img/02-github-cli.jpg" alt="GitHub CLI homepage showing the install command brew install gh" width="1440" height="900" loading="lazy">
+      <figcaption>cli.github.com. On a Mac, install it with Homebrew.</figcaption>
+    </figure>
+
+    <ol>
+      <li>Install the CLI and sign in. Choose <em>GitHub.com</em>, then <em>Login with a web browser</em>:
+<pre><code>brew install gh
+gh auth login</code></pre></li>
+      <li>Check that it worked:
+<pre><code>gh auth status</code></pre></li>
+      <li>Make a folder for the site, open Claude Code in it and ask:
+<pre class="prompt"><code>Open my personal website repo from GitHub.</code></pre>
+      Claude lists your repos with <code>gh repo list</code>, picks the right one and clones it. You can also do it yourself with <code>gh repo clone &lt;owner&gt;/&lt;repo&gt; .</code></li>
+    </ol>
+
+    <figure>
+      <img src="img/01-github-repo.jpg" alt="The faheem-m.com repository on GitHub with one index.html file on the main branch" width="1440" height="900" loading="lazy">
+      <figcaption>The repo for this site. Claude clones it, edits the files and pushes back to <code>main</code>, or to a branch if you want to review a pull request first.</figcaption>
+    </figure>
+
+    <div class="note">
+      <strong>Pick how changes go live</strong>
+      If pushing to <code>main</code> deploys straight to production, ask Claude to work on a branch and open a pull request. You can merge it after looking at the preview. On a small personal site, pushing to <code>main</code> after you’ve read the diff is fine.
+    </div>
+
+    <h2 id="dataforseo">Step 2: Connect DataForSEO</h2>
+    <p>DataForSEO is the research layer. It covers keyword volume and difficulty, related keywords, live Google result pages, the domains you compete with and their top pages, and backlinks. It publishes an official MCP server, so Claude can call all of this directly.</p>
+
+    <figure>
+      <img src="img/04-dataforseo-home.jpg" alt="DataForSEO homepage: Powerful API Stack for Data-Driven Marketers" width="1440" height="900" loading="lazy">
+      <figcaption>Sign up at dataforseo.com. New accounts get a small trial credit, so you can test before you top up.</figcaption>
+    </figure>
+
+    <ol>
+      <li>Create an account, then open <strong>API Access</strong> in the dashboard. You’ll see an <strong>API login</strong> (your email) and an <strong>API password</strong>. The API password is generated for you and isn’t the password you sign in with.</li>
+      <li>Add the server to Claude Code. Run this in your own terminal, not in the chat, so the password never goes into the conversation:
+<pre><code>claude mcp add dataforseo \
+  --env DATAFORSEO_USERNAME=your_api_login \
+  --env DATAFORSEO_PASSWORD=your_api_password \
+  -- npx -y dataforseo-mcp-server</code></pre>
+      This runs the server locally and needs Node.js 18 or later. If you’d rather not install anything, DataForSEO also hosts a remote server. It uses a Base64 token of <code>login:password</code>:
+<pre><code>claude mcp add --transport http dfs-mcp https://mcp.dataforseo.com/v3/mcp \
+  --header "Authorization: Basic your_base64_token"</code></pre></li>
+      <li>Restart Claude Code and run <code>claude mcp list</code>. <code>dataforseo</code> should show as connected.</li>
+    </ol>
+
+    <figure>
+      <img src="img/05-dataforseo-mcp.jpg" alt="DataForSEO MCP page with setup tabs for Claude, Claude Code, Cursor, ChatGPT, Gemini CLI and Docker" width="1440" height="900" loading="lazy">
+      <figcaption>DataForSEO’s MCP page has setup steps for each client. The commands above come from its Claude Code tab.</figcaption>
+    </figure>
+
+    <div class="note">
+      <strong>Set a budget</strong>
+      Every call costs a little. Keyword lookups are cheap, but full backlink pulls and big keyword lists add up. Tell Claude to estimate the cost before any large batch, and use bulk endpoints instead of many single calls.
+    </div>
+
+    <h2 id="search-console">Step 3: Connect Search Console through Google Cloud</h2>
+    <p>DataForSEO tells you about the market. Search Console tells you about <em>your</em> site: the queries you already show up for, where you rank, which pages get impressions but no clicks, and whether Google has indexed a page. Claude gets this through the Search Console API, using a <strong>service account</strong>, a robot Google account that only has the access you give it.</p>
+
+    <figure>
+      <img src="img/08-search-console-about.jpg" alt="Google Search Console landing page: Improve your performance on Google Search" width="1440" height="900" loading="lazy">
+      <figcaption>Your site has to be verified in Search Console first. A Domain property (<code>sc-domain:example.com</code>) covers every subdomain and protocol.</figcaption>
+    </figure>
+
+    <h3>3a. Create the Google Cloud project and turn on the API</h3>
+    <ol>
+      <li>Open <a href="https://console.cloud.google.com/">console.cloud.google.com</a> and create a project, for example <code>seo-claude</code>.</li>
+      <li>Go to <strong>APIs &amp; Services → Library</strong>, search for <strong>Google Search Console API</strong> and click <strong>Enable</strong>.</li>
+    </ol>
+
+    <figure>
+      <img src="img/06-gsc-api-docs.jpg" alt="Google Search Console API documentation home: API access to Search Console" width="1440" height="900" loading="lazy">
+      <figcaption>The Search Console API gives programmatic access to search analytics, sitemaps and URL inspection.</figcaption>
+    </figure>
+
+    <h3>3b. Create a service account and a key</h3>
+    <ol>
+      <li>Go to <strong>IAM &amp; Admin → Service Accounts → Create service account</strong>. Name it something like <code>gsc-reader</code>. <strong>Don’t give it any project roles.</strong> It doesn’t need any, because its access comes from Search Console in the next step.</li>
+      <li>Open the new service account, then <strong>Keys → Add key → Create new key → JSON</strong>. A <code>.json</code> file downloads.</li>
+      <li>Move the file to a private folder <strong>outside any Git repo and outside cloud-synced folders</strong>, for example <code>~/keys/gsc/</code>. Never commit it.</li>
+      <li>Copy the service account’s email. It looks like <code>gsc-reader@seo-claude.iam.gserviceaccount.com</code>.</li>
+    </ol>
+
+    <figure>
+      <img src="img/07-gcp-service-accounts-docs.jpg" alt="Google Cloud IAM documentation page: Create service accounts" width="1440" height="900" loading="lazy">
+      <figcaption>Google’s guide to creating service accounts, if you want the official walkthrough with console screenshots.</figcaption>
+    </figure>
+
+    <h3>3c. Add the service account to Search Console</h3>
+    <ol>
+      <li>In <a href="https://search.google.com/search-console">Search Console</a>, choose your property and go to <strong>Settings → Users and permissions → Add user</strong>.</li>
+      <li>Paste the service account email and set the permission to <strong>Restricted</strong>. Reading data is all Claude needs. Never give it Full or Owner.</li>
+    </ol>
+
+    <h3>3d. Connect a Search Console MCP server</h3>
+    <p>Use a Search Console MCP server that signs in with a service account key file. For my own projects I built a small <strong>read-only</strong> one. It requests only the <code>webmasters.readonly</code> scope, so it can’t change anything in Search Console. It has tools like these:</p>
+    <table>
+      <thead><tr><th>Tool</th><th>What it answers</th></tr></thead>
+      <tbody>
+        <tr><td><code>search_analytics</code></td><td>Clicks, impressions, CTR and position by query, page, country, device or date</td></tr>
+        <tr><td><code>find_opportunities</code></td><td>Queries ranking 8–20 (“striking distance”) and pages with many impressions but a low CTR</td></tr>
+        <tr><td><code>compare_periods</code></td><td>The last 28 days against the 28 before: what went up, what dropped</td></tr>
+        <tr><td><code>find_cannibalization</code></td><td>Queries where two or more of your pages split the impressions</td></tr>
+        <tr><td><code>inspect_url</code></td><td>Whether a URL is indexed, when it was last crawled and which canonical Google picked</td></tr>
+        <tr><td><code>list_sitemaps</code></td><td>Submitted sitemaps, with any errors or warnings</td></tr>
+      </tbody>
+    </table>
+    <p>Whichever server you use, the wiring looks the same: point it at the key file with an absolute path and tell it which property to use by default.</p>
+<pre><code>claude mcp add search-console \
+  --env GSC_KEY_FILE=/Users/you/keys/gsc/seo-claude.json \
+  --env GSC_SITE_URL=sc-domain:example.com \
+  -- node /path/to/gsc-mcp/server/index.js</code></pre>
+
+    <div class="note">
+      <strong>Keep the key safe</strong>
+      Use one service account per person or per site, so you can revoke one without breaking the others. Rotate the key every 90 days, or right away if a laptop is lost. To revoke access, remove the email under Search Console → Users and permissions, then delete the key in Google Cloud.
+    </div>
+
+    <h2 id="skills">Step 4: Add SEO skills (optional)</h2>
+    <p>With just the tools connected, Claude can already do the work. Skills make it consistent. A skill is a packaged set of instructions Claude follows for one kind of job. I use the open-source <a href="https://github.com/AgriciDaniel/claude-seo">claude-seo</a> skill pack, which adds commands like <code>/seo-audit</code> (full-site audit with a scored report), <code>/seo-technical</code>, <code>/seo-page</code>, <code>/seo-schema</code>, <code>/seo-cluster</code> (keyword clustering by SERP overlap), <code>/seo-dataforseo</code> and <code>/seo-google</code>. Skills install into <code>~/.claude/skills/</code> and Claude picks them up automatically.</p>
+
+    <h2 id="verify">Step 5: Check that everything is connected</h2>
+<pre><code>claude mcp list</code></pre>
+    <p>You should see <code>dataforseo</code> and your Search Console server as connected. Then, inside Claude, ask:</p>
+<pre class="prompt"><code>Run the Search Console connection check, then pull search volume for
+"seo with claude" from DataForSEO. Tell me which repo we're in and the
+last commit.</code></pre>
+    <p>If all three come back, the setup is done.</p>
+
+    <h2 id="daily">The daily routine, with prompts</h2>
+    <p>Here’s what I actually ask, in order. Each step uses what the earlier steps found.</p>
+
+    <h3>1. Find what’s already close to page one</h3>
+<pre class="prompt"><code>From Search Console, find striking-distance queries (position 8–20) and
+pages with high impressions but low CTR over the last 28 days. Rank them
+by estimated extra clicks and show the top 10.</code></pre>
+    <p>This is the cheapest win in SEO. Google already ranks these pages close to page one, so a better title, a clearer section or a few internal links often move them up.</p>
+
+    <h3>2. Keyword research</h3>
+<pre class="prompt"><code>Using DataForSEO, take the top 10 queries from that list and pull search
+volume, keyword difficulty and intent for them plus related keywords.
+Group them by intent and tell me which page on the site should own each
+group, or whether we need a new page.</code></pre>
+
+    <h3>3. Competitor research</h3>
+<pre class="prompt"><code>Using DataForSEO, find the domains that rank alongside us for these
+keywords. For the top 3, list the pages that rank for terms we don't,
+and summarise what those pages cover that ours don't.</code></pre>
+
+    <h3>4. Technical audit</h3>
+<pre class="prompt"><code>Run a technical SEO audit on this repo and the live site: titles and
+meta descriptions, canonicals, headings, internal links, image alt text
+and sizes, structured data, sitemap.xml, robots.txt and Core Web Vitals.
+Cross-check indexing for the key URLs with Search Console. Give me a
+prioritised list. Don't change anything yet.</code></pre>
+
+    <h3>5. Fix and ship</h3>
+<pre class="prompt"><code>Fix the top 3 issues from the audit and rewrite the title and meta
+description for the two low-CTR pages. One commit per fix with a clear
+message. Show me the diff before you push.</code></pre>
+    <p>Read the diff, ask for changes if you need to, then tell Claude to push. If your host builds from GitHub, the change is live a minute later.</p>
+
+    <figure>
+      <img src="img/09-github-commits.jpg" alt="GitHub commit history for the faheem-m.com repository on the main branch" width="1440" height="900" loading="lazy">
+      <figcaption>Every fix lands as its own commit, so you can trace a ranking change back to the edit that caused it, and roll it back if needed.</figcaption>
+    </figure>
+
+    <h3>6. Keep a log</h3>
+<pre class="prompt"><code>Append today's changes to SEO-LOG.md in the repo: date, page, what
+changed, target query and its current position. Next time, compare
+against these numbers.</code></pre>
+    <p>The log is what turns daily tweaks into something you can measure. After 28 days, ask Claude to run <code>compare_periods</code> for each logged page and tell you what worked.</p>
+
+    <h2 id="weekly">What to run each week</h2>
+    <table>
+      <thead><tr><th>When</th><th>What</th><th>Tools</th></tr></thead>
+      <tbody>
+        <tr><td>Daily</td><td>Striking-distance queries, one or two fixes, update the log</td><td>Search Console, repo</td></tr>
+        <tr><td>Twice a week</td><td>Keyword research for the next page or update</td><td>DataForSEO</td></tr>
+        <tr><td>Weekly</td><td>Competitor check, cannibalization check, sitemap errors</td><td>DataForSEO, Search Console</td></tr>
+        <tr><td>Monthly</td><td>Full technical audit, 28-day comparison against the log</td><td>Audit skill, Search Console</td></tr>
+      </tbody>
+    </table>
+    <p>You can also schedule parts of this. Claude Code can run a prompt on a schedule, for example a Monday-morning report of last week’s gains and drops. Keep scheduled runs <strong>read-only</strong> and do the pushing yourself.</p>
+
+    <h2 id="guardrails">Guardrails</h2>
+    <ul>
+      <li><strong>No secrets in the chat or the repo.</strong> Add API passwords and key files from your own terminal. Keep key files outside any Git folder.</li>
+      <li><strong>Least access.</strong> The Search Console service account gets Restricted access and no Google Cloud roles. The MCP server uses a read-only scope.</li>
+      <li><strong>Review before push.</strong> Claude shows the diff, and you decide. Use a branch and pull request if <code>main</code> deploys to production.</li>
+      <li><strong>Watch your DataForSEO spend.</strong> Ask for a cost estimate before large batches.</li>
+      <li><strong>One change per commit, logged.</strong> Otherwise you won’t know which edit moved a ranking.</li>
+      <li><strong>Judge it after 28 days, not 2.</strong> Rankings move slowly, so compare periods before you call something a win or a loss.</li>
+    </ul>
+
+    <p>That’s the whole setup: one repo, two MCP servers and a routine. Once it’s running, SEO stops being a monthly project and becomes about fifteen minutes a day of reviewing what Claude found and fixed.</p>
+  </article>
+
+  <footer>© 2026 Faheem M · <a href="/">Home</a> · Results charts are from my own Search Console. Setup screenshots are of public pages from GitHub, DataForSEO, Google and Anthropic, taken December 2026.</footer>
+</main>
+</body>
+</html>
