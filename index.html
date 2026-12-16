@@ -64,6 +64,12 @@
   .item-title { font-weight: 500; }
   .date { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; white-space: nowrap; }
   .desc { color: var(--muted); margin-top: 2px; }
+  .guides { margin-bottom: 56px; }
+  h2 { font-size: 13px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .guide { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; }
+  .guide-title { font-weight: 500; font-size: 16px; }
+  .guide .desc { margin-top: 6px; }
+  .guide .date { margin-left: 4px; }
   footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
   @media (max-width: 520px) {
     .wrap { padding: 56px 20px 48px; }
@@ -84,15 +90,15 @@
     </nav>
   </header>
 
-  <section class="year">
-    <div class="y">Writing</div>
-    <div class="items">
-      <div>
-        <p class="item-title"><a href="/seo-with-claude/">How I do SEO with Claude: GitHub, DataForSEO and Search Console</a> <span class="date">Dec 2026</span></p>
-        <p class="desc">Connect Claude to your repo, keyword data and Search Console, then research, audit and ship fixes every day.</p>
-      </div>
+  <section class="guides" aria-labelledby="guides-title">
+    <h2 id="guides-title">Guides</h2>
+    <div class="guide">
+      <a class="guide-title" href="/seo-with-claude/">How I do SEO with Claude: GitHub, DataForSEO and Search Console</a>
+      <p class="desc">Connect Claude to your repo, keyword data and Search Console, then research, audit and ship fixes every day. <span class="date">Dec 2026</span></p>
     </div>
   </section>
+
+  <h2 class="section-title">Work</h2>
 
   <section class="year">
     <div class="y">2026</div>
